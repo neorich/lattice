@@ -596,7 +596,18 @@ export default function App() {
            <LatticeLogo />
            <span className="font-serif font-bold text-lg text-slate-400">Lattice</span>
         </div>
-        <p className="text-slate-500">Built with <span className="text-cyan-400">❖</span> by Mayank Pandey</p>
+        <p className="text-slate-500">
+          Built with <span className="text-cyan-400">❖</span> by <a 
+            href="https://mayank-portfolio-rose.vercel.app/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-cyan-300 transition-colors underline decoration-slate-700 hover:decoration-cyan-500/50 underline-offset-4 relative z-20 cursor-none"
+            onMouseEnter={() => setCursorActive(true)}
+            onMouseLeave={() => setCursorActive(false)}
+          >
+            Mayank Pandey
+          </a>
+        </p>
       </footer>
     </div>
   );
@@ -604,7 +615,13 @@ export default function App() {
 
 // --- Sub-components ---
 
-function FilterButton({ label, isActive, onClick }: { label: string, isActive: boolean, onClick: () => void }) {
+interface FilterButtonProps {
+  label: string;
+  isActive: boolean;
+  onClick: () => void;
+}
+
+const FilterButton: React.FC<FilterButtonProps> = ({ label, isActive, onClick }) => {
     return (
         <button 
         onClick={onClick}
@@ -620,19 +637,21 @@ function FilterButton({ label, isActive, onClick }: { label: string, isActive: b
     )
 }
 
-function ModelCard({ 
+interface ModelCardProps { 
+  model: MentalModel;
+  onClick: () => void;
+  index: number;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+}
+
+const ModelCard: React.FC<ModelCardProps> = ({ 
   model, 
   onClick, 
   index,
   onMouseEnter,
   onMouseLeave
-}: { 
-  model: MentalModel, 
-  onClick: () => void, 
-  index: number,
-  onMouseEnter: () => void,
-  onMouseLeave: () => void
-}) {
+}) => {
   return (
     <div 
       onClick={onClick}
